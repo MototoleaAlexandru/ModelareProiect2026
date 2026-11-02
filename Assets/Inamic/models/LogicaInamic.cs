@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class LogicaInamica : MonoBehaviour
+public class LogicaInamic : MonoBehaviour
 {
     private enum State { Idle, Chase, Attack }
 
