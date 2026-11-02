@@ -1,12 +1,15 @@
 using UnityEngine;
 
-public class ControllerInamic : MonoBehaviour
+public class LogicaInamica : MonoBehaviour
 {
     private enum State { Idle, Chase, Attack }
 
     [Header("Referinte")]
     public Transform player;
     public Animator animator;
+
+    // Variabila care memoreaza scriptul jucatorului
+    private PlayerController playerController;
 
     [Header("Detectie")]
     public float viewDistance = 10f;
@@ -33,10 +36,17 @@ public class ControllerInamic : MonoBehaviour
 
     void Start()
     {
+        // 1. Gasim jucatorul daca nu a fost pus manual in Inspector
         if (player == null)
         {
             GameObject p = GameObject.FindGameObjectWithTag("Player");
             if (p != null) player = p.transform;
+        }
+
+        // 2. ACUM CAUTAM SCRIPTUL INDIFERENT CUM A FOST GASIT JUCATORUL
+        if (player != null)
+        {
+            playerController = player.GetComponent<PlayerController>();
         }
 
         if (animator == null)
@@ -81,7 +91,6 @@ public class ControllerInamic : MonoBehaviour
             case State.Attack:
                 if (distance > attackRange + 0.3f)
                 {
-
                     state = State.Chase;
                     break;
                 }
@@ -141,12 +150,16 @@ public class ControllerInamic : MonoBehaviour
 
     void DealDamage()
     {
+        Debug.Log("Inamicul a terminat animatia si incearca sa dea damage!"); // <-- ADAUGĂ ASTA
+
         if (player == null) return;
 
         if (Vector3.Distance(transform.position, player.position) <= attackRange + 0.5f)
         {
-            Debug.Log("Inamicul a lovit jucatorul: " + damage + " damage");
-
+            if (playerController != null)
+            {
+                playerController.IaDamage(damage);
+            }
         }
     }
 
@@ -161,8 +174,9 @@ public class ControllerInamic : MonoBehaviour
         Vector3 left = Quaternion.Euler(0, -viewAngle * 0.5f, 0) * transform.forward;
         Vector3 right = Quaternion.Euler(0, viewAngle * 0.5f, 0) * transform.forward;
         Gizmos.color = Color.cyan;
+
+        // Corectat operatorul * lipsa
         Gizmos.DrawRay(transform.position, left * viewDistance);
         Gizmos.DrawRay(transform.position, right * viewDistance);
     }
 }
-

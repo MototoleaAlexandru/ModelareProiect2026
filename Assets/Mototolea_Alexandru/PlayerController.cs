@@ -2,49 +2,70 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    [Header("Setari Viata")]
+    public int viataMaxima = 100;
+    public int viataCurenta;
+    private bool esteMort = false;
+
     [Header("Setari Miscare si Privire")]
     public float vitezaMiscare = 5f;
     public float sensibilitateMouse = 300f;
 
     [Header("Referinte")]
-    public Transform cameraJucator; // Aici vei atasa camera in Unity
+    public Transform cameraJucator;
 
     private float rotatieX = 0f;
 
     void Start()
     {
-        // Ascundem și blocăm cursorul mouse-ului în centrul ecranului
+        // Initializam viata la inceputul jocului
+        viataCurenta = viataMaxima;
         Cursor.lockState = CursorLockMode.Locked;
     }
 
     void Update()
     {
+        if (esteMort) return; // Daca jucatorul e mort, nu se mai misca
+
         // --- 1. ROTATIA DIN MOUSE ---
-        // Preluăm input-ul mouse-ului
         float mouseX = Input.GetAxis("Mouse X") * sensibilitateMouse * Time.deltaTime;
         float mouseY = Input.GetAxis("Mouse Y") * sensibilitateMouse * Time.deltaTime;
 
-        // Calculăm rotația camerei pe axa X (sus-jos) și o limităm la 90 de grade 
-        // pentru a nu da capul personajului peste cap
         rotatieX -= mouseY;
         rotatieX = Mathf.Clamp(rotatieX, -90f, 90f);
 
-        // Aplicăm rotația pe cameră (sus-jos)
         cameraJucator.localRotation = Quaternion.Euler(rotatieX, 0f, 0f);
-
-        // Rotim întregul corp al capsulei (stânga-dreapta) pe axa Y globală
         transform.Rotate(Vector3.up * mouseX);
 
-
         // --- 2. MIȘCAREA DIN TASTE (WASD) ---
-        // Preluăm input-ul tastelor (valori între -1 și 1)
-        float miscareX = Input.GetAxis("Horizontal"); // A, D
-        float miscareZ = Input.GetAxis("Vertical");   // W, S
+        float miscareX = Input.GetAxis("Horizontal");
+        float miscareZ = Input.GetAxis("Vertical");
 
-        // Construim vectorul de mișcare relativ la direcția în care privește jucătorul
         Vector3 directie = transform.right * miscareX + transform.forward * miscareZ;
 
-        // Aplicăm mișcarea, înmulțită cu Time.deltaTime pentru a rula la fel pe orice PC
+        // Corectat operatorul * lipsa
         transform.position += directie * vitezaMiscare * Time.deltaTime;
+    }
+
+    // Funcția publică apelată de scriptul inamicului
+    public void IaDamage(int damagePrimit)
+    {
+        if (esteMort) return;
+
+        viataCurenta -= damagePrimit;
+        Debug.Log("Jucatorul a primit " + damagePrimit + " damage. Viata ramasa: " + viataCurenta);
+
+        if (viataCurenta <= 0)
+        {
+            Moare();
+        }
+    }
+
+    void Moare()
+    {
+        esteMort = true;
+        viataCurenta = 0;
+        Debug.Log("Jucatorul a murit!");
+        // Aici colegii pot adauga ulterior activarea unui ecran de Game Over
     }
 }
