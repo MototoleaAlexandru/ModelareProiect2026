@@ -4,6 +4,11 @@ public class LogicaInamic : MonoBehaviour
 {
     private enum State { Idle, Chase, Attack }
 
+    [Header("Setari Viata Inamic")]
+    public int viataMaxima = 50;
+    public int viataCurenta;
+    private bool esteMort = false;
+
     [Header("Referinte")]
     public Transform player;
     public Animator animator;
@@ -23,7 +28,7 @@ public class LogicaInamic : MonoBehaviour
     [Header("Miscare")]
     public float moveSpeed = 3f;
     public float rotationSpeed = 8f;
-    public float attackRange = 1.5f;
+    public float attackRange = 2.5f; // Am marit putin raza sa nu dea in gol din cauza coliziunilor
 
     [Header("Atac")]
     public float attackCooldown = 1.5f;
@@ -36,6 +41,9 @@ public class LogicaInamic : MonoBehaviour
 
     void Start()
     {
+        // Initializam viata
+        viataCurenta = viataMaxima;
+
         // 1. Gasim jucatorul daca nu a fost pus manual in Inspector
         if (player == null)
         {
@@ -43,7 +51,7 @@ public class LogicaInamic : MonoBehaviour
             if (p != null) player = p.transform;
         }
 
-        // 2. ACUM CAUTAM SCRIPTUL INDIFERENT CUM A FOST GASIT JUCATORUL
+        // 2. Cautam scriptul indiferent cum a fost gasit jucatorul
         if (player != null)
         {
             playerController = player.GetComponent<PlayerController>();
@@ -57,7 +65,8 @@ public class LogicaInamic : MonoBehaviour
 
     void Update()
     {
-        if (player == null) return;
+        // Daca inamicul e mort sau nu exista jucator, oprim logica
+        if (esteMort || player == null) return;
 
         float distance = Vector3.Distance(transform.position, player.position);
 
@@ -148,11 +157,10 @@ public class LogicaInamic : MonoBehaviour
         currentAnim = animName;
     }
 
+    // --- FUNCTIA CARE DA DAMAGE JUCATORULUI ---
     void DealDamage()
     {
-        Debug.Log("Inamicul a terminat animatia si incearca sa dea damage!"); // <-- ADAUGĂ ASTA
-
-        if (player == null) return;
+        if (player == null || esteMort) return;
 
         if (Vector3.Distance(transform.position, player.position) <= attackRange + 0.5f)
         {
@@ -161,6 +169,29 @@ public class LogicaInamic : MonoBehaviour
                 playerController.IaDamage(damage);
             }
         }
+    }
+
+    // --- FUNCTIA PRIN CARE INAMICUL PRIMESTE DAMAGE DE LA CUTIT ---
+    public void IaDamage(int damagePrimit)
+    {
+        if (esteMort) return;
+
+        viataCurenta -= damagePrimit;
+        Debug.Log("Inamicul a primit " + damagePrimit + " damage. Viata ramasa: " + viataCurenta + " / " + viataMaxima);
+
+        if (viataCurenta <= 0)
+        {
+            Moare();
+        }
+    }
+
+    void Moare()
+    {
+        esteMort = true;
+        Debug.Log("Inamicul a ajuns la 0 viata si este distrus.");
+
+        this.enabled = false;
+        Destroy(gameObject, 0.1f);
     }
 
     void OnDrawGizmosSelected()
@@ -175,7 +206,6 @@ public class LogicaInamic : MonoBehaviour
         Vector3 right = Quaternion.Euler(0, viewAngle * 0.5f, 0) * transform.forward;
         Gizmos.color = Color.cyan;
 
-        // Corectat operatorul * lipsa
         Gizmos.DrawRay(transform.position, left * viewDistance);
         Gizmos.DrawRay(transform.position, right * viewDistance);
     }

@@ -213,6 +213,7 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 8187470203176749755, guid: 50bbdee28773e4745840d90e27d55e75, type: 3}
     - {fileID: 3893379444442916643, guid: 50bbdee28773e4745840d90e27d55e75, type: 3}
+    - {fileID: -7570281588588284499, guid: 50bbdee28773e4745840d90e27d55e75, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -551,10 +552,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AruncareCutit
   cutitPrefab: {fileID: 8368774723082672564, guid: 50bbdee28773e4745840d90e27d55e75, type: 3}
   punctDeTragere: {fileID: 357003190}
-  fortaAruncare: 15
+  fortaAruncare: 25
   fortaRotatie: 100
   cutitInMana: {fileID: 1678455126}
-  timpReload: 1
+  timpReload: 1.5
 --- !u!1001 &20291327
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1227,6 +1228,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66e04f43a226b8e4981742c659a51d18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControllerInamic
+  viataMaxima: 50
+  viataCurenta: 0
   player: {fileID: 1010175969}
   animator: {fileID: 140885106}
   viewDistance: 20
