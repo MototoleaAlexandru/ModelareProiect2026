@@ -48,24 +48,28 @@ public class PlayerController : MonoBehaviour
     }
 
     // Funcția publică apelată de scriptul inamicului
+
     public void IaDamage(int damagePrimit)
     {
-        if (esteMort) return;
+        if (esteMort) return; // Dacă e deja mort, nu mai primește damage în plus
 
-        viataCurenta -= damagePrimit;
-        Debug.Log("Jucatorul a primit " + damagePrimit + " damage. Viata ramasa: " + viataCurenta);
+        viataCurenta -= damagePrimit; // Scade viata
+        Debug.Log("Jucatorul a fost lovit! Viata ramasa: " + viataCurenta); // Corectat: viataCurenta în loc de sanatate
 
+        // Verifica daca viata a ajuns la 0
         if (viataCurenta <= 0)
         {
-            Moare();
+            Moare(); // Apelăm funcția de mai jos în loc să scriem codul de două ori
         }
     }
 
     void Moare()
     {
-        esteMort = true;
+        esteMort = true; // Acum funcția Update() va opri mișcarea și camera
         viataCurenta = 0;
         Debug.Log("Jucatorul a murit!");
-        // Aici colegii pot adauga ulterior activarea unui ecran de Game Over
+
+        // Chemăm meniul de Respawn prin GameManager
+        FindObjectOfType<GameManager>().PlayerDied();
     }
 }

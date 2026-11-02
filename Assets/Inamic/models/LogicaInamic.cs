@@ -147,18 +147,17 @@ public class LogicaInamic : MonoBehaviour
         animator.CrossFade(animName, 0.15f);
         currentAnim = animName;
     }
-
     void DealDamage()
     {
-        Debug.Log("Inamicul a terminat animatia si incearca sa dea damage!"); // <-- ADAUGĂ ASTA
-
         if (player == null) return;
 
+        // Verifica daca jucatorul este in raza
         if (Vector3.Distance(transform.position, player.position) <= attackRange + 0.5f)
         {
             if (playerController != null)
             {
-                playerController.IaDamage(damage);
+                playerController.IaDamage(damage); // Trimite damage-ul catre jucator
+                Debug.Log("Inamicul a lovit cu succes!");
             }
         }
     }
