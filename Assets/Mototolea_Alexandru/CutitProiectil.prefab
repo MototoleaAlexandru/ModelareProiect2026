@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 859657437978073618}
   - component: {fileID: 8187470203176749755}
   - component: {fileID: 3893379444442916643}
+  - component: {fileID: -2975734913652104535}
   m_Layer: 7
   m_Name: CutitProiectil
   m_TagString: Untagged
@@ -82,6 +83,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.111215115, y: 0.09069419, z: 0.66083336}
   m_Center: {x: 1.988045, y: 1.4590992, z: -1.5278656}
+--- !u!114 &-2975734913652104535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8368774723082672564}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d95e131cfebb6c04f9e65a6655a3685b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LovituraCutit
+  damageCutit: 25
 --- !u!1001 &6668481779309548571
 PrefabInstance:
   m_ObjectHideFlags: 0
